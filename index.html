@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo • Front-only</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="bg">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="app" aria-label="Aplicativo de tarefas">
+      <header class="top">
+        <div class="title">
+          <h1>Todo</h1>
+          <p>Organize seu dia com clareza.</p>
+        </div>
+
+        <div class="chips" role="tablist" aria-label="Filtros">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">
+            Todas
+          </button>
+          <button class="chip" data-filter="active" role="tab" aria-selected="false">
+            Ativas
+          </button>
+          <button class="chip" data-filter="done" role="tab" aria-selected="false">
+            Concluídas
+          </button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <form id="form" class="add" autocomplete="off">
+          <input
+            id="newTask"
+            type="text"
+            placeholder="Adicionar uma tarefa…"
+            aria-label="Adicionar tarefa"
+            maxlength="120"
+          />
+          <button type="submit" class="btn primary" aria-label="Adicionar">
+            <span class="icon">＋</span> Adicionar
+          </button>
+        </form>
+
+        <div class="tools">
+          <div class="search">
+            <span class="searchIcon" aria-hidden="true">⌕</span>
+            <input
+              id="search"
+              type="search"
+              placeholder="Buscar…"
+              aria-label="Buscar tarefas"
+            />
+          </div>
+
+          <div class="rightTools">
+            <button id="toggleAll" class="btn ghost" type="button" title="Concluir/reativar todas">
+              Alternar todas
+            </button>
+            <button id="clearDone" class="btn ghost danger" type="button" title="Remover concluídas">
+              Limpar concluídas
+            </button>
+          </div>
+        </div>
+
+        <div class="meta" aria-live="polite">
+          <span id="count"></span>
+          <span class="hint">Dica: arraste para reordenar • clique duas vezes para editar</span>
+        </div>
+
+        <ul id="list" class="list" aria-label="Lista de tarefas"></ul>
+
+        <footer class="footer">
+          <div class="kbd">
+            <span class="key">Enter</span> adiciona • <span class="key">Esc</span> cancela edição
+          </div>
+          <div class="credits">Front-only • LocalStorage • Drag & Drop</div>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
